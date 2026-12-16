@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidepool Twins — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="drop d1"></span><span class="drop d2"></span></div>
+      <div>
+        <h1>Tidepool Twins</h1>
+        <p id="tagline">Two pictures. Seven sneaky differences. One sharp eye.</p>
+      </div>
+    </div>
+    <nav id="level-select" aria-label="Choose a scene"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card" id="hud-scene">
+      <span class="hud-label">Scene</span>
+      <strong id="scene-name">Coral Reef</strong>
+    </div>
+    <div class="hud-card" id="hud-remaining">
+      <span class="hud-label">Differences left</span>
+      <strong><span id="remaining-count">7</span> <small>to find</small></strong>
+      <div id="found-dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card" id="hud-timer">
+      <span class="hud-label">Time</span>
+      <strong id="timer">3:00</strong>
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+    <div class="hud-card" id="hud-score">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <small id="streak">streak ×1</small>
+    </div>
+    <div id="hud-actions">
+      <button id="btn-hint" type="button">💡 Hint <small>(−75)</small></button>
+      <button id="btn-pause" type="button">⏸ Pause</button>
+      <button id="btn-restart" type="button">↻ Restart</button>
+      <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-a">A</span> The original</figcaption>
+      <canvas id="panel-a" width="1224" height="1080" tabindex="0"
+        aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-b">B</span> The twin</figcaption>
+      <canvas id="panel-b" width="1224" height="1080" tabindex="0"
+        aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="help">
+    <span><b>Click</b> either picture where they differ</span>
+    <span><b>←→↑↓ / WASD</b> move the ring</span>
+    <span><b>Enter</b> mark it</span>
+    <span><b>Tab</b> switch picture</span>
+    <span><b>H</b> hint</span>
+    <span><b>P</b> pause</span>
+    <span class="penalty">Wrong guess: −25 pts &amp; −5s</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
